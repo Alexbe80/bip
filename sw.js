@@ -1,7 +1,7 @@
-/* BIP — service worker v1.2.0
+/* BIP — service worker v1.2.1
    Tout est servi depuis le cache du téléphone : l'app s'ouvre instantanément, même sans réseau.
    À chaque nouvelle version, change VERSION ci-dessous : le téléphone télécharge alors la nouvelle app. */
-const VERSION = '1.2.0b';
+const VERSION = '1.2.1';
 const CACHE = 'bip-' + VERSION;
 const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
 

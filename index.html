@@ -12,7 +12,7 @@
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Bip</title>
-<!-- BIP v1.2.0 — courses en famille + cartes de fidélité hors ligne -->
+<!-- BIP v1.2.1 — courses en famille + cartes de fidélité hors ligne -->
 <style>
 :root{
   --a1:#14b8a6;--a2:#0d9488;
@@ -97,7 +97,7 @@ input:focus,select:focus{border-color:var(--a1);box-shadow:0 0 0 4px color-mix(i
 .search .in{flex:1;position:relative}
 .search input{height:52px;border-radius:17px;padding-left:44px;box-shadow:var(--shadow);border-color:transparent}
 .search .mag{position:absolute;left:15px;top:50%;transform:translateY(-50%);font-size:18px;opacity:.55;pointer-events:none}
-.search .btn{height:52px;width:52px;padding:0;border-radius:17px;font-size:22px}
+.search>.btn{height:52px;width:52px;padding:0;border-radius:17px;font-size:22px}
 .suggest{position:absolute;left:0;right:0;top:calc(100% + 8px);background:var(--surface);border-radius:20px;box-shadow:0 18px 40px rgba(0,0,0,.18);padding:12px;
   max-height:min(62vh,460px);overflow:auto;animation:pop .18s ease}
 @keyframes pop{from{opacity:0;transform:translateY(-6px) scale(.98)}}
@@ -1390,7 +1390,7 @@ return {QRCode:req("index"),ECL:req("QRErrorCorrectLevel")};})();
    BIP — configuration
    ===================================================================== */
 const APP_NAME = 'Bip';
-const APP_VERSION = '1.2.0';
+const APP_VERSION = '1.2.1';
 const CATALOG_TXT = "@fruits|🥦|Fruits et légumes\n🍎 Pommes;appels\n🍏 Pommes vertes;granny\n🍐 Poires;peren\n🍌 Bananes;bananen\n🍊 Oranges;sinaasappels\n🍊 Clémentines;mandarines\n🍋 Citrons;citroenen\n🍋 Citrons verts;limes,lime\n🍇 Raisins;druiven\n🍓 Fraises;aardbeien\n🫐 Myrtilles;bleuets,blauwe bessen\n🍓 Framboises;frambozen\n🍒 Cerises;kersen\n🍑 Pêches;nectarines,perziken\n🍑 Abricots\n🍍 Ananas\n🥭 Mangue;mango\n🥝 Kiwis\n🍉 Pastèque;watermeloen\n🍈 Melon;meloen\n🥥 Noix de coco\n🥑 Avocats;avocado\n🍅 Tomates;tomaten\n🍅 Tomates cerises;cherrytomaten\n🥒 Concombre;komkommer\n🥕 Carottes;wortelen\n🥔 Pommes de terre;patates,aardappelen\n🍠 Patates douces;zoete aardappel\n🧅 Oignons;uien\n🧅 Échalotes;sjalotten\n🧄 Ail;look\n🥬 Salade;laitue,sla,iceberg\n🥬 Épinards;spinazie\n🥦 Brocoli;broccoli\n🥦 Chou-fleur;bloemkool\n🥬 Chou;kool\n🥬 Choux de Bruxelles;spruitjes\n🫑 Poivrons;paprika\n🌶️ Piments\n🍆 Aubergine\n🥒 Courgettes;courgette\n🌽 Maïs;mais\n🍄 Champignons;champignons\n🫛 Petits pois;erwten\n🫘 Haricots verts;boontjes\n🥬 Poireaux;prei\n🥬 Céleri;selder\n🥬 Chicons;endives,witloof\n🌿 Fenouil;venkel\n🥗 Mâche;veldsla\n🥗 Roquette;rucola\n🌿 Persil;peterselie\n🌿 Basilic;basilicum\n🌿 Ciboulette;bieslook\n🌿 Coriandre\n🌿 Menthe;munt\n🌿 Herbes fraîches;fines herbes\n🫚 Gingembre;gember\n🌱 Radis;radijs\n🌱 Germes de soja\n🥗 Betteraves rouges;rode biet\n🥗 Salade préparée\n🍄 Potiron;courge,pompoen\n🥜 Fruits secs;raisins secs,abricots secs\n@boulangerie|🥖|Boulangerie\n🍞 Pain;brood\n🍞 Pain gris;pain complet,volkoren\n🥖 Baguette;stokbrood\n🥯 Pistolets;petits pains,broodjes\n🥐 Croissants\n🥐 Pains au chocolat;chocolatine,koffiekoeken\n🥐 Couques;viennoiseries,couque suisse\n🍞 Pain de mie;toast,sandwichbrood\n🍞 Cramique;craquelin,rozijnenbrood\n🍞 Biscottes;cracottes,beschuit\n🫓 Pains pita;pita\n🌯 Wraps;tortillas\n🥞 Crêpes;pannenkoeken\n🧇 Gaufres;wafels,gaufres de liège\n🍰 Gâteau;taart,tarte\n🎂 Gâteau d'anniversaire;verjaardagstaart\n🍩 Donuts;beignets\n🧁 Muffins\n@cremerie|🥛|Crèmerie et œufs\n🥛 Lait;melk,demi-écrémé\n🥛 Lait entier;volle melk\n🥛 Lait d'avoine;lait végétal,haverdrank\n🥛 Lait de soja;sojadrank\n🥛 Lait d'amande\n🥛 Lait chocolaté;cécémel,chocomel\n🧈 Beurre;boter\n🧈 Margarine;becel\n🥚 Œufs;oeufs,eieren\n🥣 Yaourts;yaourt,yogourt,yoghurt\n🥣 Yaourts aux fruits;fruityoghurt\n🥣 Yaourts grecs;grieks\n🥣 Skyr\n🥣 Fromage blanc;platte kaas\n🍮 Crème dessert;danette,pudding\n🍮 Flan;riz au lait,rijstpap\n🥛 Crème fraîche;room\n🥛 Crème liquide;crème cuisine,kookroom\n🍦 Crème fouettée;chantilly,slagroom\n🥛 Babeurre;karnemelk\n@fromages|🧀|Fromages\n🧀 Fromage;kaas\n🧀 Fromage en tranches;kaasplakjes\n🧀 Gouda\n🧀 Emmental\n🧀 Fromage râpé;râpé,geraspte kaas\n🧀 Mozzarella\n🧀 Parmesan\n🧀 Brie\n🧀 Camembert\n🧀 Fromage de chèvre;chèvre,geitenkaas\n🧀 Feta\n🧀 Fromage frais;philadelphia,boursin\n🧀 Raclette\n🧀 Mascarpone\n🧀 Ricotta\n🧀 Herve;fromage de herve\n🧀 Gruyère\n🧀 Comté\n🧀 Maredsous\n@boucherie|🥩|Boucherie et poisson\n🥩 Viande hachée;haché,gehakt\n🥩 Steak;biefstuk\n🥩 Bœuf;boeuf,rundvlees\n🍗 Poulet;filet de poulet,kip,kipfilet\n🍗 Cuisses de poulet;kippenbouten\n🍗 Dinde;kalkoen\n🥓 Lardons;spekjes\n🌭 Saucisses;worsten,chipolatas\n🍖 Côtelettes;porc,varkenskotelet\n🍖 Rôti;gebraad\n🥩 Escalopes;schnitzel\n🍔 Burgers;hamburgers\n🍖 Agneau;lamsvlees\n🥩 Américain préparé;filet américain,préparé\n🍢 Brochettes;barbecue,bbq\n🐟 Saumon;zalm\n🐟 Cabillaud;kabeljauw\n🐟 Poisson;vis\n🐟 Truite fumée;saumon fumé,gerookte zalm\n🍤 Crevettes;scampis,garnalen\n🦪 Moules;mosselen\n@charcuterie|🥓|Charcuterie et traiteur\n🍖 Jambon;ham,jambon cuit\n🍖 Jambon cru;jambon d'ardenne,rauwe ham\n🥓 Bacon\n🥓 Salami\n🥓 Saucisson\n🍗 Blanc de poulet;kipfilet beleg\n🥫 Pâté;paté,leverpastei\n🥗 Salade de poulet;kipsalade\n🥗 Salade de thon;tonijnsalade\n🍕 Pizza fraîche\n🍲 Plats préparés;repas,maaltijd\n🥟 Pâtes fraîches;raviolis frais\n🍣 Sushis;sushi\n🥙 Houmous;hummus\n🥗 Taboulé\n🥪 Sandwichs\n@surgeles|🧊|Surgelés\n🧊 Glaçons;ijsblokjes\n🍦 Glace;crème glacée,ijs,roomijs\n🍦 Esquimaux;magnum,ijsjes\n🍟 Frites surgelées;frites,frieten\n🍕 Pizza surgelée;diepvriespizza\n🥦 Légumes surgelés;diepvriesgroenten\n🥬 Épinards surgelés\n🐟 Poisson pané;fish sticks,vissticks\n🍗 Nuggets\n🥟 Croquettes;kroketten\n🍓 Fruits rouges surgelés\n🥐 Viennoiseries surgelées\n@epicerie|🍝|Pâtes, riz et conserves\n🍝 Pâtes;pasta,penne,fusilli\n🍝 Spaghetti\n🍝 Lasagnes;lasagne\n🍚 Riz;rijst,basmati\n🌾 Couscous\n🌾 Quinoa\n🥔 Purée en flocons;puree\n🍜 Nouilles;noodles,ramen\n🥫 Tomates pelées;tomates en boîte\n🥫 Concentré de tomates;tomatenpuree\n🥫 Sauce tomate;passata,coulis\n🍲 Sauce bolognaise\n🫘 Haricots en conserve;witte bonen\n🫘 Lentilles;linzen\n🫘 Pois chiches;kikkererwten\n🌽 Maïs en boîte\n🥫 Thon en boîte;thon,tonijn\n🐟 Sardines\n🥫 Soupe;soep,potage\n🥫 Bouillon;cubes,bouillon cube,knorr\n🫒 Olives;olijven\n🥒 Cornichons;augurken\n🥥 Lait de coco;kokosmelk\n🌮 Tacos;kit tacos,fajitas\n@sauces|🧂|Sauces et condiments\n🧂 Sel;zout\n🧂 Poivre;peper\n🫒 Huile d'olive;olijfolie\n🌻 Huile de tournesol;huile,zonnebloemolie\n🍶 Vinaigre;azijn\n🫙 Moutarde;mosterd\n🫙 Mayonnaise;mayo\n🍅 Ketchup\n🫙 Sauce andalouse;andalouse\n🫙 Sauce barbecue;bbq saus\n🍶 Sauce soja;sojasaus\n🌶️ Sauce piquante;sambal,tabasco,sriracha\n🫙 Pesto\n🫙 Vinaigrette;dressing\n🌿 Épices;paprika,curry,cumin,kruiden\n🌿 Herbes de Provence\n🍯 Sirop de Liège;stroop\n@petitdej|🍯|Petit-déjeuner et sucré\n🥣 Céréales;cornflakes,granola,muesli\n🥣 Flocons d'avoine;avoine,havermout\n🍯 Miel;honing\n🍓 Confiture;confituur\n🍫 Pâte à tartiner;choco,nutella\n🍫 Vermicelles de chocolat;hagelslag\n🥜 Beurre de cacahuète;pindakaas\n☕ Café;koffie\n☕ Dosettes de café;capsules,senseo,nespresso,pads\n🍵 Thé;thee\n🍫 Cacao en poudre;cacao\n🍬 Sucre;suiker\n🌾 Farine;bloem\n🧁 Levure;levure chimique,bakpoeder\n🍫 Chocolat;chocolade\n🍬 Bonbons;snoep\n@snacks|🍪|Biscuits, snacks et apéro\n🍪 Biscuits;koekjes\n🍪 Speculoos;spéculoos\n🍪 Cookies\n🍫 Barres chocolatées;snickers,twix,mars\n🥔 Chips\n🍿 Popcorn\n🥜 Cacahuètes;nootjes\n🌰 Noix;noisettes,amandes,noix de cajou\n🥨 Bretzels;pretzels\n🍘 Crackers;tuc\n🍫 Pralines\n🍬 Chewing-gum;kauwgom\n@boissons|🧃|Boissons\n💧 Eau plate;eau,water,spa\n🫧 Eau pétillante;eau gazeuse,bruiswater\n🧃 Jus d'orange;jus,sinaasappelsap\n🧃 Jus de pomme;appelsap\n🧃 Smoothie\n🥤 Coca-Cola;coca,cola\n🥤 Coca Zero\n🥤 Soda;limonade,fanta,sprite\n🧋 Ice Tea;thé glacé\n🥤 Boisson énergisante\n🧃 Grenadine;sirop\n🍺 Bière;bier,pils,jupiler\n🍺 Bière spéciale;trappiste,leffe,duvel\n🍷 Vin rouge;wijn,rode wijn\n🥂 Vin blanc;witte wijn\n🍷 Rosé\n🍾 Bulles;champagne,cava,prosecco,crémant\n🥃 Alcool fort;whisky,gin,vodka,rhum\n@bebe|🍼|Bébé\n🍼 Lait infantile;lait bébé,babymelk\n🧷 Langes;couches,luiers,pampers\n🧻 Lingettes bébé;doekjes\n🍼 Petits pots;potjes\n@hygiene|🧴|Hygiène et beauté\n🧻 Papier toilette;pq,wc,wc-papier,toiletpapier\n🤧 Mouchoirs;kleenex,zakdoeken\n🧴 Shampoing;shampooing,shampoo\n🧴 Après-shampoing;conditioner\n🧼 Savon;zeep\n🧴 Gel douche;douchegel\n🪥 Dentifrice;tandpasta\n🪥 Brosses à dents;tandenborstel\n🧵 Fil dentaire\n🧴 Bain de bouche;mondwater\n🧴 Déodorant;deo\n🪒 Rasoirs;lames,scheermesjes\n🧴 Gel à raser;mousse à raser\n🧴 Crème hydratante;crème\n🧴 Crème solaire;zonnecrème\n🩹 Pansements;sparadraps,pleisters\n💊 Médicaments;paracétamol,dafalgan,pharmacie\n🌸 Protections hygiéniques;serviettes,tampons\n☁️ Cotons;coton,ouate,cotons-tiges\n💄 Maquillage;make-up\n🧴 Démaquillant\n@entretien|🧽|Entretien et maison\n🧺 Lessive;wasmiddel,dash,ariel\n🌸 Adoucissant;assouplissant,wasverzachter\n🍽️ Liquide vaisselle;afwasmiddel,dreft\n🍽️ Tablettes lave-vaisselle;pastilles,vaatwastabletten\n🧽 Éponges;sponsen\n🧴 Nettoyant multi-usage;allesreiniger,détergent\n🚽 Nettoyant WC;wc-reiniger\n🧪 Eau de Javel;javel,bleekwater\n🪟 Nettoyant vitres;glasreiniger\n🧻 Essuie-tout;sopalin,keukenrol\n🧻 Lingettes;lingettes désinfectantes,lingettes nettoyantes\n🗑️ Sacs poubelle;vuilniszakken\n♻️ Sacs PMC;pmc\n🧻 Papier aluminium;alu,aluminiumfolie\n🧻 Film alimentaire;cellophane\n🛍️ Sacs congélation;sachets,ziploc\n🔋 Piles;batterijen\n💡 Ampoules;lampen\n🕯️ Bougies;kaarsen\n🔥 Allumettes;briquet,lucifers\n🧤 Gants de ménage\n@animaux|🐾|Animaux\n🐱 Nourriture chat;croquettes chat,pâtée chat,kattenvoer\n🐶 Nourriture chien;croquettes chien,hondenvoer\n🐈 Litière;kattenbakvulling\n🦴 Friandises animaux;snacks chien\n@autres|🛒|Autres\n";
 const DEFAULT_MEMBERS = [
   { id: 'alexandre', name: 'Alexandre', color: '#2563eb', order: 1 },
@@ -1473,7 +1473,7 @@ function toast(msg, actionLabel, action, ms) {
 const old = load(K.oldSet, {});
 const S = load(K.set, {
   url: old.url || '', token: old.token || '', me: '', theme: 'auto', accent: 'menthe', size: 'm', view: 'tiles', sort: 'rayon',
-  showWho: true, haptics: true, geo: true, radius: 150, keepAwake: true, start: 'last', lastTab: 'list', lastList: 'default',
+  showWho: true, haptics: true, geo: true, radius: 150, keepAwake: true, fullscreen: true, start: 'last', lastTab: 'list', lastList: 'default',
   lastMember: '', catOrder: [], dismiss: {}, habits: true, noPlace: [], logoTried: {}
 });
 function saveS() { keep(K.set, S); }
@@ -1938,6 +1938,8 @@ function showSuggest() {
   const q = inp.value.trim();
   let html = '';
   if (!q) {
+    /* V1.2.1 : champ vide + bandeau Habituels visible → pas de panneau (il faisait doublon et masquait la liste) */
+    if (!$('#habits').hidden) { hideSuggest(); return; }
     const on = new Set(itemsOf(curList).filter(i => !i.done).map(i => key(i.name)));
     const rec = Object.values(hist).filter(h => !on.has(h.k)).sort((a, b) => b.t - a.t).slice(0, 12);
     if (rec.length) html += '<div class="sg-h">Récemment achetés</div><div class="sg-grid">' + rec.map(h => sgTile(h)).join('') + '</div>';
@@ -1957,20 +1959,22 @@ function hideSuggest() { sug.hidden = true; }
 inp.addEventListener('focus', showSuggest);
 inp.addEventListener('input', showSuggest);
 inp.addEventListener('keydown', e => {
-  if (e.key === 'Enter') { e.preventDefault(); const v = inp.value.trim(); if (v) { addText(v); inp.value = ''; showSuggest(); } }
+  if (e.key === 'Enter') { e.preventDefault(); const v = inp.value.trim(); if (v) { addText(v); inp.value = ''; hideSuggest(); } }
   else if (e.key === 'Escape') { hideSuggest(); inp.blur(); }
 });
 sug.addEventListener('pointerdown', e => e.preventDefault());
 sug.addEventListener('click', e => {
   if (e.target.closest('[data-cat]')) { hideSuggest(); inp.blur(); openCatalog(); return; }
-  if (e.target.closest('[data-parsed]')) { addText(inp.value); inp.value = ''; showSuggest(); return; }
-  if (e.target.closest('[data-literal]')) { addParsed(parseInput(inp.value, true)); inp.value = ''; showSuggest(); return; }
+  if (e.target.closest('[data-parsed]')) { addText(inp.value); doneAdding(); return; }
+  if (e.target.closest('[data-literal]')) { addParsed(parseInput(inp.value, true)); doneAdding(); return; }
   const b = e.target.closest('[data-add]'); if (!b) return;
   const p0 = inp.value.trim() ? parseInput(inp.value) : { qty: 0, note: '' };
   const ex = findExact(b.dataset.add) || { n: b.dataset.add, e: '🛒', c: 'autres' };
   addParsed({ qty: p0.qty, note: '', name: ex.n, e: ex.e, c: ex.c });
-  inp.value = ''; showSuggest();
+  doneAdding();
 });
+/* Après un ajout : on vide le champ, on ferme le panneau et le clavier → l'article apparaît dans la liste */
+function doneAdding() { inp.value = ''; hideSuggest(); inp.blur(); }
 document.addEventListener('pointerdown', e => { if (!e.target.closest('.search')) hideSuggest(); });
 $('#catBtn').addEventListener('click', () => { hideSuggest(); openCatalog(); });
 
@@ -2157,11 +2161,27 @@ function showCard(id) {
   const c = db.records[id]; if (!c) return;
   shownId = id; usage[id] = (usage[id] || 0) + 1; keep(K.usage, usage);
   $('#scAsk').hidden = true; clearTimeout(learnTimer);
-  openOv('showCard'); fillShown(); keepAwake(true); buzz(15);
+  openOv('showCard'); fillShown(); keepAwake(true); buzz(15); brightOn();
   const fresh = Date.now() - Math.max(c.createdAt || 0, c.editedAt || 0) < LEARN_QUIET_MS;
   if (S.geo && !fresh) learnTimer = setTimeout(() => { if (shownId === id) learnPlace(db.records[id]); }, LEARN_AFTER_MS);
 }
-onClose.showCard = () => { shownId = null; clearTimeout(learnTimer); $('#scAsk').hidden = true; keepAwake(false); if (tab === 'cards') renderCards(); };
+onClose.showCard = () => { shownId = null; clearTimeout(learnTimer); $('#scAsk').hidden = true; keepAwake(false); brightOff(); if (tab === 'cards') renderCards(); };
+/* V1.2.1 : écran le plus lumineux possible en caisse. Une app web ne peut pas régler la luminosité du téléphone ;
+   on passe donc en plein écran (barres masquées), tout en blanc pur, barre d'état blanche comprise. */
+let ownFull = false;
+function brightOn() {
+  document.querySelector('meta[name=theme-color]').content = '#ffffff';
+  const el = document.documentElement;
+  if (S.fullscreen && el.requestFullscreen && !document.fullscreenElement) {
+    try { el.requestFullscreen({ navigationUI: 'hide' }).then(() => { ownFull = true; }).catch(() => {}); } catch (e) {}
+  }
+}
+function brightOff() {
+  if (ownFull && document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
+  ownFull = false; applyTheme();
+}
+/* Bouton « retour » d'Android en plein écran : il quitte d'abord le plein écran → on ferme la carte en même temps */
+document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && ownFull) { ownFull = false; if (shownId && stack[stack.length - 1] === 'showCard') closeOv(); } });
 $('#cardsGrid').addEventListener('click', e => { const t = e.target.closest('[data-card]'); if (t) showCard(t.dataset.card); });
 $('#scClose').addEventListener('click', () => closeOv());
 $('#scEdit').addEventListener('click', () => openEdit(shownId));
@@ -2661,6 +2681,7 @@ function renderSettings() {
     li('Vibrations', 'Petit retour quand on touche', tog('haptics', S.haptics)) + '</div></div>');
   h.push('<div class="grp"><h3>💳 Cartes</h3><div class="card">' +
     li('Garder l\'écran allumé', 'Quand une carte est affichée', tog('keepAwake', S.keepAwake)) +
+    li('Plein écran en caisse', 'Carte en grand sur fond blanc, barres masquées (monte la luminosité si besoin)', tog('fullscreen', S.fullscreen)) +
     liCol('Ouvrir l\'app sur', seg('start', S.start, [['last', 'Dernier onglet'], ['list', 'Courses'], ['cards', 'Cartes']])) + '</div></div>');
   h.push('<div class="grp"><h3>📍 Magasins</h3><div class="card">' +
     li('Reconnaître le magasin', 'Quand une carte reste affichée en caisse, Bip demande s\'il doit retenir l\'endroit', tog('geo', S.geo)) +
